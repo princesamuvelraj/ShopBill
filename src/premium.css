@@ -1,0 +1,22 @@
+/* Colour values come from themes.js; screen only, so printed receipts stay black on white */
+@media screen {
+  :root { --radius: 16px; --shadow: 0 10px 28px rgba(0, 0, 0, .18); }
+  body { background: linear-gradient(160deg, var(--glow), var(--cream) 60%) fixed; color: var(--text); }
+  .btn, .input, .select, .card, .modal, .prod, .line, .pay-m, .tab { background: var(--card); color: var(--text); }
+  .card, .modal, .prod, .line { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .pos-main, .cart { background: transparent; }
+  .cart-head, .totals, .cart-foot, .search .input, .cat { background: var(--panel); color: var(--text); }
+  .cart.open { background: var(--cream); }
+  .btn:hover, .pay-m.active { background: var(--brown-light); }
+  /* Soft accent everywhere else, so the Pay button stands out */
+  .btn.primary, .btn.primary:hover, .cat.active, .tab.active, .side a.active {
+    background: var(--brown-light); color: var(--text); border-color: var(--brown);
+  }
+  .cart-foot .btn.primary, .cart-foot .btn.primary:hover, .modal .btn.primary, .modal .btn.primary:hover, .prod .qtybadge {
+    background: linear-gradient(135deg, var(--brown-dark), var(--brown)); color: var(--on-accent); border-color: var(--brown);
+  }
+  .cart-foot .btn.primary:not(:disabled) { box-shadow: 0 6px 22px var(--brown); font-weight: 800; }
+  .side, .admin-top { background: var(--side); }
+  .badge.green { background: var(--ok-bg); }
+  .receipt { background: #fff; color: #000; }
+}

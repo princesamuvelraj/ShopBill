@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/.idea
+
+node_modules/
+dist/
+release/
