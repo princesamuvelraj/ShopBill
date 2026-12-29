@@ -69,7 +69,7 @@ export default function Settings() {
   return (
     <>
       <div className="page-title">Settings</div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, alignItems: 'stretch' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, alignItems: 'stretch' }}>
         <ThemePicker />
         <ShopType />
       </div>
