@@ -4,7 +4,7 @@ import { saveText, dmy } from './utils.js';
 // Exports the backup file. On the phone this opens the share sheet (WhatsApp / Google Drive / Gmail ...).
 // The "last backup" time is saved only after the share sheet closed without an error.
 export async function shareBackup() {
-  await saveText(`cafe-backup-${dmy()}.json`, actions.exportBackup(), 'application/json');
+  await saveText(`shop-backup-${dmy()}.json`, actions.exportBackup(), 'application/json');
   actions.markBackup();
 }
 

@@ -82,8 +82,11 @@ function load() {
       auth: { ...base.auth, ...(saved.auth || {}) },
     };
   } catch {
-    return base;
-  }
+      // keep a copy of the damaged data; if this fails, the app stops instead of overwriting
+      localStorage.setItem(`${KEY}-damaged`, localStorage.getItem(KEY));
+      window.alert('Saved data is damaged. Restore your latest backup before billing.');
+      return base;
+    }
 }
 
 let state = load();
@@ -351,7 +354,7 @@ export const actions = {
     const parsed = JSON.parse(text);
     const d = parsed?.data;
     if (!d || !Array.isArray(d.products) || !Array.isArray(d.categories) || !Array.isArray(d.bills)) {
-      throw new Error('Not a valid Cafe Billing backup file');
+      throw new Error('Not a valid Shop Billing backup file');
     }
     const base = initial();
     commit({
