@@ -1,6 +1,6 @@
 {
-  "appId": "com.cafe.billing",
-  "appName": "Cafe Billing",
+  "appId": "com.shop.billing",
+  "appName": "Shop Billing",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
