@@ -3,7 +3,6 @@ import {
   LayoutDashboard, TrendingUp, Package, Tag, Wallet, Receipt, Settings, Users, LogOut, ShoppingCart, Store,
 } from 'lucide-react';
 import { useStore } from '../../store.js';
-import BackupBanner from '../../components/BackupBanner.jsx';
 
 const links = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -42,7 +41,6 @@ export default function AdminLayout({ onLogout }) {
         </a>
       </nav>
       <main className="admin-main">
-        <BackupBanner />
         <Outlet />
       </main>
     </div>

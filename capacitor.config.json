@@ -1,5 +1,5 @@
 {
-  "appId": "com.shop.billing",
+  "appId": "com.cafe.billing",
   "appName": "Shop Billing",
   "webDir": "dist",
   "server": {

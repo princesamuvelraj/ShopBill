@@ -6,7 +6,3 @@ android/build
 android/app/build
 android/local.properties
 android/.idea
-
-node_modules/
-dist/
-release/

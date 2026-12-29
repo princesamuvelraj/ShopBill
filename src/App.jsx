@@ -18,7 +18,7 @@ import Settings from './pages/admin/Settings.jsx';
 
 // Browser: clean URLs (/admin). Android APK: hash URLs (more reliable inside the WebView).
 const Router = Capacitor.isNativePlatform() || location.protocol === 'file:' ? HashRouter : BrowserRouter;
-const SESSION_KEY = 'cafe-admin-session';
+const SESSION_KEY = 'shop-admin-session';
 
 function AdminGate() {
   const [authed, setAuthed] = useState(() => sessionStorage.getItem(SESSION_KEY) === '1');

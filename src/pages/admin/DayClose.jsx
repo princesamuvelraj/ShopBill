@@ -3,7 +3,6 @@ import { Download, FileText, Lock } from 'lucide-react';
 import { useStore, actions } from '../../store.js';
 import { money, num, round2, fmtDate, fmtDateTime, dayKey, exportCSV, exportPDF } from '../../utils.js';
 import { paymentBreakdown, sum } from '../../analytics.js';
-import { shareBackup } from '../../backup.js';
 
 // rows shown in the CSV / PDF / screen for one closing record
 const closingRows = (c) => [

@@ -3,13 +3,16 @@ const fs = require('fs');
 const path = require('path');
 let win;
 
+// Keep the data folder used by earlier versions, so renaming the app loses nothing
+app.setPath('userData', path.join(app.getPath('appData'), 'ShopBill'));
+
 ipcMain.on('refocus', () => { if (win) { win.blur(); win.focus(); } });
 
-// Documents\ShopBill Backups: one file per day, last 7 days kept
+// Documents\Shop Billing Backups: one file per day, last 7 days kept
 ipcMain.on('auto-backup', (e, text) => {
   if (e.sender !== win?.webContents || typeof text !== 'string') return;
   try {
-    const dir = path.join(app.getPath('documents'), 'ShopBill Backups');
+    const dir = path.join(app.getPath('documents'), 'Shop Billing Backups');
     fs.mkdirSync(dir, { recursive: true });
     const file = path.join(dir, `auto-${new Date().toLocaleDateString('en-CA')}.json`);
     // Fewer bills than the saved copy means data was lost or restored: keep the old copy

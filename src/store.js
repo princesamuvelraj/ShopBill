@@ -82,11 +82,11 @@ function load() {
       auth: { ...base.auth, ...(saved.auth || {}) },
     };
   } catch {
-      // keep a copy of the damaged data; if this fails, the app stops instead of overwriting
-      localStorage.setItem(`${KEY}-damaged`, localStorage.getItem(KEY));
-      window.alert('Saved data is damaged. Restore your latest backup before billing.');
-      return base;
-    }
+    // keep a copy of the damaged data; if this fails, the app stops instead of overwriting
+    localStorage.setItem(`${KEY}-damaged`, localStorage.getItem(KEY));
+    window.alert('Saved data is damaged. Restore your latest backup before billing.');
+    return base;
+  }
 }
 
 let state = load();
@@ -348,7 +348,7 @@ export const actions = {
 
   /* backup */
   exportBackup() {
-    return JSON.stringify({ app: 'cafe-billing', version: 1, data: state }, null, 2);
+    return JSON.stringify({ app: 'shop-billing', version: 1, data: state }, null, 2);
   },
   importBackup(text) {
     const parsed = JSON.parse(text);

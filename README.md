@@ -1,4 +1,4 @@
-# ShopBill
+# Shop Billing
 
 Offline billing app for any shop. Data is stored on this device only, so back it up regularly.
 
