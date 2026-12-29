@@ -8,7 +8,7 @@ export function ReceiptBody({ bill }) {
   const { logo } = getState().settings;
   return (
     <div className="receipt">
-      {logo && <div className="c"><img src={logo} alt="" style={{ maxHeight: 70, maxWidth: '60%' }} /></div>}
+      {logo && <div className="c"><img className="shop-logo" src={logo} alt="" style={{ maxHeight: 70, maxWidth: '60%' }} /></div>}
       <div className="c shop">{s.shopName}</div>
       {s.address && <div className="c addr">{s.address}</div>}
       {s.phone && <div className="c">Ph: {s.phone}</div>}

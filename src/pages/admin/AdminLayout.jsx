@@ -3,6 +3,7 @@ import {
   LayoutDashboard, TrendingUp, Package, Tag, Wallet, Receipt, Settings, Users, LogOut, ShoppingCart, Store,
 } from 'lucide-react';
 import { useStore } from '../../store.js';
+import BackupBanner from '../../components/BackupBanner.jsx';
 
 const links = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -21,14 +22,14 @@ export default function AdminLayout({ onLogout }) {
     <div className="admin">
       {/* phone: shop name first, then the menu below it */}
       <header className="admin-top">
-        <div className="ttl">{settings.logo ? <img src={settings.logo} alt="" style={{ height: 26, borderRadius: 4 }} /> : <Store size={20} />} <span>{settings.shopName}</span></div>
+        <div className="ttl">{settings.logo ? <img className="shop-logo" src={settings.logo} alt="" style={{ height: 26, borderRadius: 4 }} /> : <Store size={20} />} <span>{settings.shopName}</span></div>
         <div className="acts">
           <Link to="/"><ShoppingCart size={14} /> Billing</Link>
           <a href="#logout" onClick={(e) => { e.preventDefault(); onLogout(); }}><LogOut size={14} /> Logout</a>
         </div>
       </header>
       <nav className="side">
-        <div className="logo">{settings.logo ? <img src={settings.logo} alt="" style={{ height: 26, borderRadius: 4 }} /> : <Store size={20} />} {settings.shopName}</div>
+        <div className="logo">{settings.logo ? <img className="shop-logo" src={settings.logo} alt="" style={{ height: 26, borderRadius: 4 }} /> : <Store size={20} />} {settings.shopName}</div>
         {links.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
             <Icon size={18} /> {label}
@@ -41,6 +42,7 @@ export default function AdminLayout({ onLogout }) {
         </a>
       </nav>
       <main className="admin-main">
+        <BackupBanner />
         <Outlet />
       </main>
     </div>

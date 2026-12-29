@@ -159,7 +159,7 @@ export default function Billing() {
           <div className="pos-top">
             <div className="row between">
               <div className="brand">
-                {settings.logo ? <img src={settings.logo} alt="" style={{ height: 28, borderRadius: 4 }} /> : <Store size={22} />} {settings.shopName}
+                {settings.logo ? <img className="shop-logo" src={settings.logo} alt="" style={{ height: 28, borderRadius: 4 }} /> : <Store size={22} />} {settings.shopName}
               </div>
               <div className="row">
                 <button className="admin-link" onClick={() => setHeldOpen(true)}>

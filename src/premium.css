@@ -20,3 +20,6 @@
   .badge.green { background: var(--ok-bg); }
   .receipt { background: #fff; color: #000; }
 }
+
+/* Round logo: trims the square corners (and a thin white rim) of the image */
+img.shop-logo { aspect-ratio: 1; object-fit: cover; clip-path: circle(48.5%); }

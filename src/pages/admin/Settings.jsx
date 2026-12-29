@@ -81,7 +81,7 @@ export default function Settings() {
             <input className="input" value={s.shopName} onChange={(e) => set('shopName', e.target.value)} /></div>
           <div className="field"><label>Shop logo (then tap Save settings)</label>
             <input className="input" type="file" accept="image/png,image/jpeg" onChange={async (e) => { const f = e.target.files[0]; if (f) set('logo', await resizeImage(f, 240)); }} />
-            {s.logo && <div className="row"><img src={s.logo} alt="Shop logo" style={{ maxHeight: 60 }} /><button type="button" className="btn sm" onClick={() => set('logo', '')}>Remove</button></div>}</div>
+            {s.logo && <div className="row"><img className="shop-logo" src={s.logo} alt="Shop logo" style={{ maxHeight: 60 }} /><button type="button" className="btn sm" onClick={() => set('logo', '')}>Remove</button></div>}</div>
           <div className="field"><label>Address</label>
             <textarea className="input" rows={2} value={s.address} onChange={(e) => set('address', e.target.value)} /></div>
           <div className="field"><label>Phone number</label>
